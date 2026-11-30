@@ -6,6 +6,25 @@ follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.4] — 2026-11-30
+
+Dependency maintenance with no visitor-facing changes. Folds the three open Dependabot PRs (#63, #64,
+#65) into a single reviewed change.
+
+There are no security fixes in this release. `npm audit` reported 0 vulnerabilities before and after,
+and GitHub had no open Dependabot alerts.
+
+### Changed
+- `@types/react` 19.3.0 → 19.3.3 (#63).
+- `@types/node` 26.6.6 → 26.6.11 and `postcss` 8.5.33 → 8.5.34 (#64).
+- `@vercel/speed-insights` 2.1.0 → 2.1.1 (#65).
+- Verified on a production build: lint, all 14 tests, and `next build` (including the TypeScript pass
+  the `@types/*` updates affect) pass; every route and the security headers respond as before; in
+  Chrome the desktop renders, windows open, stack and close, and the 3D Pipes screensaver mounts,
+  survives the launch grace, and closes on a keypress with a clean console.
+- `deployment-security` diagram re-stamped; the other diagrams describe architecture this release
+  doesn't touch.
+
 ## [1.2.3] — 2026-11-19
 
 Dependency maintenance with no visitor-facing changes. Folds the four open Dependabot PRs (#58, #59,
