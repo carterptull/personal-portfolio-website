@@ -6,6 +6,34 @@ follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.5] — 2026-12-07
+
+Security release for two vulnerable development dependencies, with no visitor-facing changes. Both
+are reached only through the lint toolchain and never ship to the site. Also folds in the two open
+Dependabot PRs (#67, #68).
+
+### Security
+- **`cross-spawn` 7.0.6 → 7.1.2** (via `eslint`), clearing three Windows command- and
+  argument-injection advisories: GHSA-ghv9-86vm-4v8m (critical, CVE-2026-137199),
+  GHSA-m6qr-m48x-3xhh (high, CVE-2026-137198), and GHSA-w3gc-668g-rf8f (high, CVE-2026-137197). The
+  fix is inside `eslint`'s declared range, so it needed no override. Dependabot had raised no alert
+  or PR for it; `npm audit` found it.
+- **`minimatch` 11.0.4 → 11.0.10** (#67), clearing GHSA-cf2h-pxjq-68xw (high, CVE-2026-140008),
+  GHSA-c859-jr93-m5j4 (medium, CVE-2026-140006), and GHSA-hqmv-qgp3-jx75 (medium, CVE-2026-140007).
+  The `overrides` floor moves from `^11.0.1` to `^11.0.10` so a vulnerable release can't be resolved
+  again. See `DECISIONS.md`.
+
+### Changed
+- `next` and `eslint-config-next` 16.4.6 → 16.5.0 (#68), a minor release rather than a security fix
+  for this site. Homepage JavaScript grew by about 2 KB gzipped and stays under the 150 KB budget,
+  with little headroom (about 145 KB without the legacy polyfill).
+- Verified on a production build: lint (all 57 tracked JS/TS files, with seeded violations still
+  caught), all 14 tests, and `next build` pass; routes, security headers, and server-rendered content
+  respond as before; in Chrome the desktop and mobile layouts render, windows open and close, the
+  resume PDF renders under the CSP, and the 3D Pipes screensaver launches and dismisses.
+- `deployment-security` diagram re-stamped; the other diagrams describe architecture this release
+  doesn't touch.
+
 ## [1.2.4] — 2026-11-30
 
 Dependency maintenance with no visitor-facing changes. Folds the three open Dependabot PRs (#63, #64,

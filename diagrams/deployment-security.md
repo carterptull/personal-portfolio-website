@@ -64,4 +64,4 @@ support them) and secret-scanning push protection are enabled at the repo level.
 See `SECURITY.md` for the reporting policy and scope.
 
 ---
-_Last updated: 2026-11-30 · reflects v1.2.4_
+_Last updated: 2026-12-07 · reflects v1.2.5_
