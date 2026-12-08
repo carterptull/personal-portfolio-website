@@ -148,8 +148,10 @@ with next, jsx-a11y, typescript-eslint, and react-hooks violations, the same 58 
 ignores honored, no fatal errors. Any future incompatibility fails `npm run lint` in CI, loudly,
 rather than breaking the site. **Alternative rejected:** leave it and dismiss the alert — leaves
 `npm audit` red indefinitely for something fixable. **To revisit:** remove the override once
-`eslint`, `typescript-estree`, and `eslint-plugin-import` all depend on `minimatch` ≥11.0.1, then
+`eslint`, `typescript-estree`, and `eslint-plugin-import` all depend on `minimatch` ≥11.0.8, then
 confirm `npm audit` stays clean.
+**Update 2026-12-07 (1.2.5):** the floor is now `^11.0.10`. Three advisories published 2026-12-01
+cover releases up to 11.0.7, which the old `^11.0.1` range still allowed.
 
 ## The `braces` advisory was withdrawn, not fixed
 1.1.4 recorded `braces` ≤3.0.3 (GHSA-vfj7-8cjw-p6xm) as an accepted dev-only risk because no
