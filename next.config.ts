@@ -40,6 +40,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Keeps `next dev` from writing upgrade instructions for AI agents into AGENTS.md (see DECISIONS.md).
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     remotePatterns: [
       // YouTube thumbnails for the Media Player facade

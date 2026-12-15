@@ -6,6 +6,31 @@ follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.6] — 2026-12-15
+
+Picks up `next` 16.5.2 on the day it shipped, and folds in the two open Dependabot PRs (#70, #71).
+
+### Security
+- **`next` and `eslint-config-next` 16.5.0 → 16.5.2.** The release contains hardening fixes that
+  read as security work (a platform header leak in Server Action redirects, prefetch requests kept
+  on the current origin, several `next/image` input-handling checks, a `rustls-webpki` upgrade). No
+  advisory or CVE was published for them at release time, `npm audit` reported 0, and Dependabot had
+  no alert. This site has no Server Actions and its image optimizer only accepts `i.ytimg.com`, so
+  its exposure was low. #70 proposed 16.5.1, which does not include these fixes.
+
+### Changed
+- Open Graph images are now rendered by `resvg` instead of `sharp` (a `next` 16.5.2 default).
+  Checked by eye against the previous images: no visible difference.
+- Turned off Next's agent upgrade reminders (`experimental.agentUpgrade: false`), which made
+  `next dev` rewrite `AGENTS.md`. See `DECISIONS.md`.
+- `@types/node` 26.6.11 → 26.6.12 (#71), `@types/react` 19.3.3 → 19.3.4, `postcss` 8.5.34 → 8.5.35.
+- Verified on a production build: lint, all 14 tests, and `next build` pass; routes, security
+  headers, and the image optimizer respond as before; in Chrome the desktop and mobile layouts
+  render, windows open and close, the resume PDF renders under the CSP, and the 3D Pipes
+  screensaver launches and dismisses, with a clean console.
+- `deployment-security` diagram re-stamped; the other diagrams describe architecture this release
+  doesn't touch.
+
 ## [1.2.5] — 2026-12-07
 
 Security release for two vulnerable development dependencies, with no visitor-facing changes. Both
