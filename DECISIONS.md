@@ -120,6 +120,15 @@ upstream's to fix and that nothing here triggers. **Alternative rejected:** a bl
 `console.warn` filter — would also hide real warnings. **To revisit:** delete the filter when a
 stable fiber release stops constructing `Clock` (fiber 10 is alpha only).
 
+## Next.js agent upgrade reminders are turned off
+Next 16.5 added `experimental.agentUpgrade`, which defaults to `'security'`: `next dev` writes a
+block into `AGENTS.md` telling AI agents to follow upgrade reminders the CLI prints.
+**Now:** `agentUpgrade: false` in `next.config.ts`. Upgrades reach this repo through Dependabot,
+`npm audit`, and a reviewed release, not through instructions emitted by a tool. **The cost:** we
+lose Next's own nudge, which can arrive before an advisory is published (16.5.2 shipped its fixes
+ahead of one). Check the Next release notes when doing dependency maintenance. **To revisit:** set
+it back to `'security'` if a security release is ever missed.
+
 ## npm override: postcss under next
 Next originally bundled postcss 8.4.31 (GHSA-qx2v-qp2m-jg93, moderate XSS in stringify output);
 no fixed Next release existed at the time, so a targeted `overrides` entry forced the nested
