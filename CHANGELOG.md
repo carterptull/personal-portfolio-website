@@ -6,6 +6,33 @@ follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.2.7] — 2026-12-29
+
+Security release for two advisories in development dependencies. Also folds in the three open
+Dependabot PRs (#73, #74, #75).
+
+### Security
+- **`minimatch` 11.0.10 → 11.0.28**, clearing GHSA-p9q2-3w37-w9wr (moderate, CVE-2026-162207:
+  CPU denial of service while compiling patterns, fixed in 11.0.25). Lint tooling only. The
+  `overrides` floor moves from `^11.0.10` to `^11.0.25`. See `DECISIONS.md`.
+- **`semver` 6.3.1 → 6.3.2 and 7.8.5 → 7.8.6**, clearing GHSA-rfgr-cjwv-66j6 (moderate,
+  CVE-2026-137201: regular-expression denial of service in range parsing). Both fixes fit their
+  parents' declared ranges, so no override was needed.
+- Dependabot had raised no alert or PR for either; `npm audit` found both. It now reports 0
+  vulnerabilities, with and without `--omit=dev`.
+
+### Changed
+- `three` and `@types/three` 0.187.0 → 0.188.0 (#74). `three` 0.188 still ships `THREE.Clock` with
+  the same deprecation message, so the screensaver's warning filter stays.
+- `next` and `eslint-config-next` 16.5.2 → 16.5.3 (#73, bug-fix backports only).
+- `zustand` 5.1.0 → 5.1.1 (#75).
+- Verified on a production build: lint, all 14 tests, and `next build` pass; routes and security
+  headers respond as before; in Chrome the 3D Pipes screensaver renders on `three` 0.188, dismisses
+  and relaunches, desktop and mobile layouts work, windows open and close, and the resume PDF
+  renders, with a clean console.
+- `deployment-security` diagram re-stamped; the other diagrams describe architecture this release
+  doesn't touch.
+
 ## [1.2.6] — 2026-12-15
 
 Picks up `next` 16.5.2 on the day it shipped, and folds in the two open Dependabot PRs (#70, #71).

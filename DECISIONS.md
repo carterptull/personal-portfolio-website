@@ -111,7 +111,7 @@ build; avoids dev-console noise and pointless requests. Cookieless, so no consen
 `@react-three/fiber` (9.8.2, the latest stable) still does `new THREE.Clock()` internally, which
 three r183 deprecated in favor of `THREE.Timer`, so every screensaver mount logged
 `THREE.Clock: This module has been deprecated`. The old fix was to pin three to ~0.182, but the
-pin was lifted in 1.1.2 (three is now ~0.187, which still ships `Clock`) and this entry went
+pin was lifted in 1.1.2 (three is now ~0.188, which still ships `Clock`) and this entry went
 stale — the warning was back and nobody noticed. **Now:** `PipesScreensaver` registers three's own `setConsoleFunction` hook
 at module load and drops exactly that one warning (`src/lib/threeConsole.ts`, unit-tested);
 every other three message is forwarded to `console` unchanged. **Why:** pinning three to 0.182
@@ -157,10 +157,12 @@ with next, jsx-a11y, typescript-eslint, and react-hooks violations, the same 58 
 ignores honored, no fatal errors. Any future incompatibility fails `npm run lint` in CI, loudly,
 rather than breaking the site. **Alternative rejected:** leave it and dismiss the alert — leaves
 `npm audit` red indefinitely for something fixable. **To revisit:** remove the override once
-`eslint`, `typescript-estree`, and `eslint-plugin-import` all depend on `minimatch` ≥11.0.8, then
+`eslint`, `typescript-estree`, and `eslint-plugin-import` all depend on `minimatch` ≥11.0.25, then
 confirm `npm audit` stays clean.
-**Update 2026-12-07 (1.2.5):** the floor is now `^11.0.10`. Three advisories published 2026-12-01
-cover releases up to 11.0.7, which the old `^11.0.1` range still allowed.
+**Update 2026-12-29 (1.2.7):** the floor is now `^11.0.25`, raised twice since this was written
+(`^11.0.10` in 1.2.5) as further advisories covered releases the earlier range still allowed.
+Raise the floor to the first fixed version each time, so a vulnerable release can't be resolved
+again.
 
 ## The `braces` advisory was withdrawn, not fixed
 1.1.4 recorded `braces` ≤3.0.3 (GHSA-vfj7-8cjw-p6xm) as an accepted dev-only risk because no
