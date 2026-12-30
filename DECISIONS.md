@@ -115,7 +115,7 @@ pin was lifted in 1.1.2 (three is now ~0.188, which still ships `Clock`) and thi
 stale — the warning was back and nobody noticed. **Now:** `PipesScreensaver` registers three's own `setConsoleFunction` hook
 at module load and drops exactly that one warning (`src/lib/threeConsole.ts`, unit-tested);
 every other three message is forwarded to `console` unchanged. **Why:** pinning three to 0.182
-trades away four minors of fixes and fights Dependabot's `three` group, for a message that is
+trades away every later minor's fixes and fights Dependabot's `three` group, for a message that is
 upstream's to fix and that nothing here triggers. **Alternative rejected:** a blanket
 `console.warn` filter — would also hide real warnings. **To revisit:** delete the filter when a
 stable fiber release stops constructing `Clock` (fiber 10 is alpha only).
@@ -156,9 +156,10 @@ and the risk is checkable. Checked against the original tree: identical findings
 with next, jsx-a11y, typescript-eslint, and react-hooks violations, the same 58 files linted,
 ignores honored, no fatal errors. Any future incompatibility fails `npm run lint` in CI, loudly,
 rather than breaking the site. **Alternative rejected:** leave it and dismiss the alert — leaves
-`npm audit` red indefinitely for something fixable. **To revisit:** remove the override once
-`eslint`, `typescript-estree`, and `eslint-plugin-import` all depend on `minimatch` ≥11.0.25, then
-confirm `npm audit` stays clean.
+`npm audit` red indefinitely for something fixable. **To revisit:** remove the override once every
+package that depends on `minimatch` requires ≥11.0.25 (`npm ls minimatch` lists them; ESLint's
+config loaders and the react and jsx-a11y plugins are among them), then confirm `npm audit` stays
+clean.
 **Update 2026-12-29 (1.2.7):** the floor is now `^11.0.25`, raised twice since this was written
 (`^11.0.10` in 1.2.5) as further advisories covered releases the earlier range still allowed.
 Raise the floor to the first fixed version each time, so a vulnerable release can't be resolved

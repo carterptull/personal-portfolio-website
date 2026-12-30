@@ -26,6 +26,9 @@ Dependabot PRs (#73, #74, #75).
   the same deprecation message, so the screensaver's warning filter stays.
 - `next` and `eslint-config-next` 16.5.2 → 16.5.3 (#73, bug-fix backports only).
 - `zustand` 5.1.0 → 5.1.1 (#75).
+- Corrected the `minimatch` override's removal condition in `DECISIONS.md`, which named only three
+  of the seven packages that depend on it, and two out-of-date version details about the warning
+  filter.
 - Verified on a production build: lint, all 14 tests, and `next build` pass; routes and security
   headers respond as before; in Chrome the 3D Pipes screensaver renders on `three` 0.188, dismisses
   and relaunches, desktop and mobile layouts work, windows open and close, and the resume PDF
